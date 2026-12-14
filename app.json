@@ -1,0 +1,19 @@
+{
+  "contract": "workflow/v1",
+  "id": "task",
+  "version": "0.1.0",
+  "repository": "simonerom/Wollie-App-Task",
+  "name": "Task",
+  "summary": "Organizza il lavoro per stato, priorità e scadenza. Aggiungi commenti e rileggi la cronologia di ogni attività.",
+  "permissions": ["records.private"],
+  "initial": "todo",
+  "priorities": {"normal": "Normale", "high": "Alta", "urgent": "Urgente", "low": "Bassa"},
+  "states": {
+    "todo": {"label": "Da fare", "closed": false, "next": ["doing", "blocked", "done", "cancelled"]},
+    "doing": {"label": "In corso", "closed": false, "next": ["blocked", "review", "done", "cancelled"]},
+    "blocked": {"label": "Bloccata", "closed": false, "next": ["doing", "todo", "cancelled"]},
+    "review": {"label": "In revisione", "closed": false, "next": ["doing", "blocked", "done"]},
+    "done": {"label": "Completata", "closed": true, "next": ["todo"]},
+    "cancelled": {"label": "Annullata", "closed": true, "next": ["todo"]}
+  }
+}
