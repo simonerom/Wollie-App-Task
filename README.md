@@ -1,10 +1,16 @@
 # Task for Wollie
 
-Track private tasks from a Wollie app page or chat. Each task has a title, optional details, a deadline, priority, comments and a history of changes. The workflow supports six states. To finish a blocked task, first resume work. Completed and cancelled tasks can be reopened.
+Track private tasks from a Wollie app page or chat. Each task has a title, optional details, a deadline, priority, comments and a history of changes. The workflow supports seven states. To finish a blocked task, first resume work. Completed and cancelled tasks can be reopened.
 
 ## Install
 
-On a Wollie server and client supporting workflow/v1, open Apps → Discover → GitHub. Enter `simonerom/Wollie-App-Task` and `0.1.1`. Verify the publisher shown by Wollie. The signed release is [app.wollie](https://github.com/simonerom/Wollie-App-Task/releases/download/v0.1.1/app.wollie). This preview requires a compatible build. Older clients do not include the installer.
+On a Wollie server and client supporting workflow/v1, open Apps → Discover → GitHub. Enter `simonerom/Wollie-App-Task` and `0.2.0`. Verify the publisher shown by Wollie. The signed release is [app.wollie](https://github.com/simonerom/Wollie-App-Task/releases/download/v0.2.0/app.wollie). This preview requires a compatible build. Older clients do not include the installer.
+
+## Updating from 0.1.1
+
+Version 0.2.0 adds **Waiting** for work that depends on a reply and **Critical** for the highest priority. Move a task from To do or In progress to Waiting. Resume it or send it for review once the reply arrives.
+
+On a host and client with `workflow_updates_v1`, open the installed Task card and choose **Check GitHub for updates**. Review the version, publisher and changes, then confirm. All existing task IDs, comments and history are retained. The host keeps the previous package locally. To return to 0.1.1, move tasks out of Waiting and change any Critical priorities first. Rolling back keeps new tasks and comments too.
 
 ## Develop independently
 
@@ -13,7 +19,7 @@ With Python 3.11 or newer, run the following from this checkout.
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install https://github.com/simonerom/Wollie-SDK/archive/refs/tags/v0.1.0.zip
+python -m pip install https://github.com/simonerom/Wollie-SDK/archive/refs/tags/v0.2.0.zip
 python -m unittest -v
 python -m wollie_sdk check app.json
 python -m wollie_sdk preview app.json create '{"title":"Prepare a lesson","priority":"high","due":"2030-05-10"}'
