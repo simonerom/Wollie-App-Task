@@ -1,10 +1,14 @@
 # Task for Wollie
 
+[![Install in Wollie](https://simonerom.github.io/Wollie-releases/install/badge.svg)](https://simonerom.github.io/Wollie-releases/install/#simonerom/Wollie-App-Task/0.2.0)
+
 Track private tasks from a Wollie app page or chat. Each task has a title, optional details, a deadline, priority, comments and a history of changes. The workflow supports seven states. To finish a blocked task, first resume work. Completed and cancelled tasks can be reopened.
 
 ## Install
 
-On a Wollie server and client supporting workflow/v1, open Apps → Discover → GitHub. Enter `simonerom/Wollie-App-Task` and `0.2.0`. Verify the publisher shown by Wollie. The signed release is [app.wollie](https://github.com/simonerom/Wollie-App-Task/releases/download/v0.2.0/app.wollie). This preview requires a compatible build. Older clients do not include the installer.
+The button opens Task 0.2.0 for review in Wollie build 193 or later. Look for **Verified by Wollie** before confirming. The link can also show an update if you have an older version.
+
+If your browser stays on the installation page, choose **Open in Wollie**. To install manually on a compatible client and server, open **Apps → Discover → Install from GitHub**, enter `simonerom/Wollie-App-Task` and version `0.2.0`, then review the [signed release](https://github.com/simonerom/Wollie-App-Task/releases/tag/v0.2.0).
 
 ## Updating from 0.1.1
 
