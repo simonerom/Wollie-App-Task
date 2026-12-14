@@ -1,19 +1,19 @@
 {
   "contract": "workflow/v1",
   "id": "task",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "repository": "simonerom/Wollie-App-Task",
   "name": "Task",
-  "summary": "Organizza il lavoro per stato, priorità e scadenza. Aggiungi commenti e rileggi la cronologia di ogni attività.",
+  "summary": "Organize work by status, priority and due date. Add comments and review the history of each task.",
   "permissions": ["records.private"],
   "initial": "todo",
-  "priorities": {"normal": "Normale", "high": "Alta", "urgent": "Urgente", "low": "Bassa"},
+  "priorities": {"normal": "Normal", "high": "High", "urgent": "Urgent", "low": "Low"},
   "states": {
-    "todo": {"label": "Da fare", "closed": false, "next": ["doing", "blocked", "done", "cancelled"]},
-    "doing": {"label": "In corso", "closed": false, "next": ["blocked", "review", "done", "cancelled"]},
-    "blocked": {"label": "Bloccata", "closed": false, "next": ["doing", "todo", "cancelled"]},
-    "review": {"label": "In revisione", "closed": false, "next": ["doing", "blocked", "done"]},
-    "done": {"label": "Completata", "closed": true, "next": ["todo"]},
-    "cancelled": {"label": "Annullata", "closed": true, "next": ["todo"]}
+    "todo": {"label": "To do", "closed": false, "next": ["doing", "blocked", "done", "cancelled"]},
+    "doing": {"label": "In progress", "closed": false, "next": ["blocked", "review", "done", "cancelled"]},
+    "blocked": {"label": "Blocked", "closed": false, "next": ["doing", "todo", "cancelled"]},
+    "review": {"label": "In review", "closed": false, "next": ["doing", "blocked", "done"]},
+    "done": {"label": "Done", "closed": true, "next": ["todo"]},
+    "cancelled": {"label": "Cancelled", "closed": true, "next": ["todo"]}
   }
 }
