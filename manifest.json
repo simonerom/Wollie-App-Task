@@ -1,0 +1,114 @@
+{
+  "contract": "mini/records-v1",
+  "id": "task",
+  "name": "Task",
+  "version": "0.4.0",
+  "model": {
+    "summary": "Organize work by status, priority and due date. Add comments and review the history of each task.",
+    "initial": "todo",
+    "states": {
+      "todo": {
+        "label": "To do",
+        "closed": false,
+        "next": [
+          "doing",
+          "blocked",
+          "waiting",
+          "done",
+          "cancelled"
+        ]
+      },
+      "doing": {
+        "label": "In progress",
+        "closed": false,
+        "next": [
+          "blocked",
+          "waiting",
+          "review",
+          "done",
+          "cancelled"
+        ]
+      },
+      "blocked": {
+        "label": "Blocked",
+        "closed": false,
+        "next": [
+          "doing",
+          "todo",
+          "cancelled"
+        ]
+      },
+      "waiting": {
+        "label": "Waiting",
+        "closed": false,
+        "next": [
+          "doing",
+          "review",
+          "todo",
+          "cancelled"
+        ]
+      },
+      "review": {
+        "label": "In review",
+        "closed": false,
+        "next": [
+          "doing",
+          "blocked",
+          "done"
+        ]
+      },
+      "done": {
+        "label": "Done",
+        "closed": true,
+        "next": [
+          "todo"
+        ]
+      },
+      "cancelled": {
+        "label": "Cancelled",
+        "closed": true,
+        "next": [
+          "todo"
+        ]
+      }
+    },
+    "priorities": {
+      "normal": "Normal",
+      "high": "High",
+      "urgent": "Urgent",
+      "low": "Low",
+      "critical": "Critical"
+    }
+  },
+  "reads": {
+    "records": {
+      "collection": "records"
+    },
+    "detail": {
+      "collection": "history"
+    }
+  },
+  "writes": [
+    "create",
+    "edit",
+    "move",
+    "comment"
+  ],
+  "tools": {
+    "board": {
+      "description": "Read tasks by status and text in pages of 30. Use all or open for broad views, prefix the query with ? and start offset at 0.",
+      "inputs": [
+        "state",
+        "query",
+        "offset"
+      ]
+    },
+    "detail": {
+      "description": "Read a task and 20 history items. Pass its record ID and start offset at 0.",
+      "inputs": [
+        "record",
+        "offset"
+      ]
+    }
+  }
+}

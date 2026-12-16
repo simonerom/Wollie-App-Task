@@ -1,0 +1,54 @@
+{
+  "records": [
+    {
+      "title": "Preparare i materiali per il laboratorio",
+      "details": "Raccogliere schede, esercizi e soluzioni in un'unica cartella.",
+      "priority": "high",
+      "due": "2030-02-11",
+      "comments": ["Mancano le schede della seconda parte."]
+    },
+    {
+      "title": "Confermare le date del corso",
+      "priority": "normal",
+      "due": "2030-02-14"
+    },
+    {
+      "title": "Aggiornare le slide sulle reti",
+      "details": "Aggiungere un esempio di rete locale con due sottoreti.",
+      "priority": "urgent",
+      "due": "2030-02-10",
+      "moves": ["doing"],
+      "comments": ["Sostituire il diagramma iniziale.", "Nuovo diagramma pronto per il controllo."]
+    },
+    {
+      "title": "Scrivere la guida agli esercizi",
+      "priority": "normal",
+      "due": "2030-02-17",
+      "moves": ["doing"]
+    },
+    {
+      "title": "Chiedere disponibilità dell'aula",
+      "priority": "high",
+      "due": "2030-02-12",
+      "moves": ["waiting"],
+      "comments": ["In attesa di conferma dalla segreteria."]
+    },
+    {
+      "title": "Verificare il nuovo proiettore",
+      "priority": "low",
+      "moves": ["waiting"]
+    },
+    {
+      "title": "Rileggere la griglia di valutazione",
+      "priority": "critical",
+      "due": "2030-02-10",
+      "moves": ["doing", "review"]
+    },
+    {
+      "title": "Inviare il programma del corso",
+      "priority": "normal",
+      "due": "2030-02-08",
+      "moves": ["done"]
+    }
+  ]
+}
