@@ -16,6 +16,14 @@ Version 0.2.0 adds **Waiting** for work that depends on a reply and **Critical**
 
 On a host and client with `workflow_updates_v1`, open the installed Task card and choose **Check GitHub for updates**. Review the version, publisher and changes, then confirm. All existing task IDs, comments and history are retained. The host keeps the previous package locally. To return to 0.1.1, move tasks out of Waiting and change any Critical priorities first. Rolling back keeps new tasks and comments too.
 
+## Independent UI preview
+
+[Task Board 0.3.0](mini/README.md) is an optional **read-only viewer** for an existing workflow. Install Task 0.2.0 first. Keep using Task for editing and comments. Version 0.2.0 remains the default release for existing clients. The viewer needs a client and server with mini/read-v1 and a secure connection.
+
+[![Install Task Board in Wollie](https://simonerom.github.io/Wollie-releases/install/badge.svg)](https://simonerom.github.io/Wollie-releases/install/#simonerom/Wollie-App-Task/0.3.0)
+
+Choose the Task workflow during review. Revoking the viewer keeps the original workflow and its records.
+
 ## Develop independently
 
 With Python 3.11 or newer, run the following from this checkout.

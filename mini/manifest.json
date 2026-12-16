@@ -1,0 +1,26 @@
+{
+  "contract": "mini/read-v1",
+  "id": "task",
+  "version": "0.3.0",
+  "name": "Task Board",
+  "reads": {
+    "records": {
+      "collection": "records"
+    },
+    "detail": {
+      "collection": "history"
+    }
+  },
+  "tools": {
+    "board": {
+      "description": "Show up to 30 personal tasks with status, due dates and priority.",
+      "inputs": []
+    },
+    "detail": {
+      "description": "Read one task and the latest 20 changes, including comments.",
+      "inputs": [
+        "record"
+      ]
+    }
+  }
+}

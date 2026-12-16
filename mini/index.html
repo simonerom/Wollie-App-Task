@@ -1,0 +1,88 @@
+<style>
+* { box-sizing:border-box }
+body { margin:0;background:#f6f7fa;color:#192236;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif }
+main { max-width:1420px;margin:auto;padding:clamp(16px,4vw,48px) }
+header,nav,.row,.meta { display:flex;align-items:center;gap:12px;flex-wrap:wrap }
+header { justify-content:space-between;margin-bottom:26px }
+h1,h2,p {margin:0} h1 {letter-spacing:-1px;font-size:32px}
+h2 {font-size:21px} p,small,time {color:#576179} small {font-size:14px}
+button,input {font:inherit;color:inherit;background:white;border:1px solid #dfe3ed;border-radius:10px;padding:11px 15px}
+button {cursor:pointer;text-align:left} button:hover {border-color:#6651d5}
+button[aria-pressed=true] {background:#5240bf;color:white;border-color:#5240bf}
+input {flex:auto;min-width:100px} nav {margin-bottom:20px}
+#tasks {display:grid;grid-auto-flow:column;grid-auto-columns:min(287px,81vw);overflow:auto;gap:18px;padding-bottom:20px;scroll-snap-type:x proximity}
+#tasks.list {display:block}
+section {scroll-snap-align:start}
+h3 {font-size:15px;display:flex;align-items:center;gap:9px;margin:12px 0}
+h3:before {content:"";height:9px;width:9px;border-radius:50%;background:var(--accent)}
+article {padding:14px 0;border-top:1px solid #ebecf1}
+.card {display:grid;gap:16px;width:100%;margin-bottom:10px;padding:16px;box-shadow:0 2px 3px #16244d06}
+.list .card {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.card strong {line-height:1.45;overflow-wrap:anywhere}
+.meta {font-size:14px;justify-content:space-between}
+mark {color:#394963;background:#edf1fa;padding:4px 8px;border-radius:6px;font-weight:600}
+.high,.urgent,.critical {color:#953d1d;background:#fff0df}
+.critical {color:#ae2340;background:#ffedf1}
+dialog {width:min(510px,95vw);max-height:85dvh;border:0;border-radius:18px;padding:24px;color:inherit;overflow-wrap:anywhere}
+dialog::backdrop {background:#19223655} dialog button {float:right;margin-left:12px}
+dialog p {line-height:1.5;margin:12px auto;white-space:pre-wrap}
+</style>
+<main lang="it">
+<header><div class="row"><h1>Task</h1><p id="count"></p></div><small id="status"></small></header>
+<nav><button id="board" aria-pressed="true">Bacheca</button><button id="list" aria-pressed="false">Lista</button>
+<input id="search" type="search" placeholder="Cerca per titolo" aria-label="Cerca per titolo"></nav>
+<div id="tasks" aria-live="polite">Caricamento…</div>
+<dialog id="detail"><button id="close">Chiudi</button><div id="body"></div></dialog>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;return e};
+const read=(tool,args={})=>Wollie.read(tool,{connection:'personal',...args});
+const labels={todo:'Da fare',doing:'In corso',waiting:'In attesa',review:'Da rivedere',done:'Fatto',blocked:'Bloccato',cancelled:'Annullato',
+  normal:'Normale',high:'Alta',urgent:'Urgente',critical:'Critica',low:'Bassa',create:'Creazione',comment:'Commento',move:'Cambio stato',edit:'Modifica'};
+const pretty=value=>value?new Date(value.slice(0,10)+'T12:00:00').toLocaleDateString('it-IT',{day:'numeric',month:'short'}):'Senza data';
+let data, revision=0;
+$('status').textContent=Wollie.mode==='sample'?'Dati di esempio':'Sola lettura';
+async function openTask(id){
+  const ticket=++revision, body=$('body');
+  body.replaceChildren(el('p','Caricamento…')); $('detail').showModal();
+  try{
+    const detail=await read('detail',{record:id}); if(ticket!==revision)return;
+    body.replaceChildren(el('h2',detail.title),el('p',detail.details),el('h3','Attività'));
+    for(const entry of detail.history){
+      const row=document.createElement('article');
+      row.append(el('small',(labels[entry.kind]||entry.kind)+' · '+pretty(entry.happened)),el('p',entry.body));
+      body.append(row);
+    }
+    if(detail.more)body.append(el('p','Ultime 20 modifiche'));
+  }catch{if(ticket===revision) body.replaceChildren(el('p','Dettagli non disponibili.'))}
+}
+$('close').onclick=()=>$('detail').close();
+function draw(){
+  if(!data)return;
+  const query=$('search').value.toLocaleLowerCase().trim();
+  const target=$('tasks');target.replaceChildren();let n=0;
+  data.columns.forEach((column,index)=>{
+    const tasks=column.tasks.filter(t=>t.title.toLocaleLowerCase().includes(query));
+    if(!tasks.length)return;
+    n+=tasks.length;
+    const group=document.createElement('section');
+    group.style.setProperty('--accent',column.closed?'#218a70':['#68819e','#6652d2','#bc3556','#c5822d'][index%4]);
+    group.append(el('h3',(labels[column.id]||column.label)+'  ·  '+tasks.length));
+    for(const task of tasks){
+      const card=el('button','','card'), meta=el('div','','meta');
+      meta.append(el('mark',labels[task.priority]||task.label,task.priority),el('time',pretty(task.due)));
+      card.append(el('strong',task.title),meta);card.onclick=()=>openTask(task.id);group.append(card);
+    }
+    target.append(group);
+  });
+  $('count').textContent=n+' attività'+(data.more?' · prime 30':'');
+  if(!n)target.append(el('p','Nessuna attività trovata.'));
+}
+for(const mode of ['list','board']) $(mode).onclick=()=>{
+  $('tasks').classList.toggle('list',mode==='list');
+  for(const key of ['list','board']) $(key).setAttribute('aria-pressed',String(key===mode));
+};
+$('search').oninput=draw;
+read('board').then(res=>{data=res;draw()}).catch(()=>{$('tasks').textContent='Bacheca non disponibile.'});
+</script>
